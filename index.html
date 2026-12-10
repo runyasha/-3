@@ -24,7 +24,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 12px 12px 84px;
+      padding: 12px 12px 86px;
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -84,7 +84,7 @@
     .stat .k { display: block; font-size: 11px; color: var(--muted); }
     .stat .v { font-size: 16px; font-weight: 700; }
 
-    .row, .cats, .foods, .bar, .srcBtns, .navPills {
+    .row, .cats, .foods, .bar, .srcBtns, .navPills, .chipRow {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
@@ -156,7 +156,7 @@
       flex-wrap: wrap;
     }
 
-    /* Задачи на сегодня / завтра */
+    /* Задачи */
     .todoItem {
       display: flex;
       align-items: center;
@@ -170,7 +170,7 @@
     }
     .todoLeft { display: flex; align-items: center; gap: 8px; flex: 1; }
     .todoText.done { text-decoration: line-through; color: var(--muted); }
-    .miniBtn { padding: 3px 8px; font-size: 12px; border-radius: 8px; }
+    .miniBtn { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
 
     /* Карточка дня */
     .dayCard {
@@ -288,6 +288,148 @@
     .phaseHeader .pt { font-weight: 700; font-size: 15px; }
     .phaseHeader .pm { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
+    /* Плашка ЗДОРОВЬЕ и разворачиваемые под-плашки */
+    .healthSection {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .accCard {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .accCard.open {
+      border-color: var(--accent);
+    }
+    .accHead {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .accHeadLeft {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .accTitle {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--fg);
+    }
+    .accSub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .accArrow {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .accCard.open .accArrow {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .accBody {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .accCard.open .accBody {
+      display: flex;
+    }
+
+    /* Степпер сна (+ / -) */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .stepper button {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+    .stepperVal {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .stepperVal small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Шкала настроения */
+    .moodScale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .moodBtn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .moodBtn span.em { font-size: 19px; }
+    .moodBtn.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .floBox {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
     /* Графики и недельный отчёт */
     .chartBox {
       background: var(--card-2);
@@ -391,7 +533,7 @@
 
   <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
   <div id="tab-home" class="tabView">
-    <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
       <div class="mode">
         <button type="button" class="mbtn on" id="mToday">Сегодня</button>
         <button type="button" class="mbtn" id="mAll">Весь план</button>
@@ -399,7 +541,7 @@
       <div class="notice" id="pill">Внеси первый вес — статус появится</div>
       <div class="navPills hide" id="nav"></div>
 
-      <!-- Задачи на сегодня (переехавшие со вчерашнего "на завтра") -->
+      <!-- Задачи на сегодня -->
       <div class="card hide" id="todayTasksCard">
         <div class="secTitle">
           <span>📌 Задачи на сегодня</span>
@@ -459,6 +601,126 @@
         <div class="row" id="tplRow" style="margin-top:10px;"></div>
         <div class="tray" id="tray"></div>
         <div class="tot" id="tot"></div>
+      </div>
+
+      <!-- ОТДЕЛЬНАЯ ПЛАШКА ВНИЗУ: ЗДОРОВЬЕ -->
+      <div class="card healthSection" id="healthSection">
+        <div class="secTitle" style="margin-bottom:2px;">
+          <span>🩺 Здоровье</span>
+          <span class="sub" id="healthDateBadge"></span>
+        </div>
+
+        <!-- 1. Цикл (по модели Flo) -->
+        <div class="accCard" id="acc-cycle">
+          <button type="button" class="accHead" data-acc="acc-cycle">
+            <div class="accHeadLeft">
+              <span class="accTitle">🌸 Цикл и прогноз</span>
+              <span class="accSub" id="cycleSummary">Нажми, чтобы указать параметры цикла</span>
+            </div>
+            <span class="accArrow">▼</span>
+          </button>
+          <div class="accBody">
+            <div class="floBox" id="floPredictionBox">Заполни дату последних месячных, чтобы увидеть прогноз.</div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Первый день последних месячных</label>
+                <input type="date" id="cycLastStart">
+              </div>
+              <div class="field">
+                <label>Обычная длина цикла (дней)</label>
+                <input type="number" min="20" max="45" id="cycLength" placeholder="28">
+              </div>
+              <div class="field">
+                <label>Длительность месячных (дней)</label>
+                <input type="number" min="2" max="10" id="cycPeriodLen" placeholder="5">
+              </div>
+              <div class="field">
+                <label>Регулярность цикла</label>
+                <select id="cycRegular">
+                  <option value="regular">Регулярный (±2 дня)</option>
+                  <option value="irregular">Плавающий / нерегулярный</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" style="align-items:center;justify-content:space-between;">
+              <button type="button" class="miniBtn" id="markPeriodTodayBtn">🩸 Отметить: сегодня начались месячные</button>
+              <span class="sub" id="cycHistoryCount"></span>
+            </div>
+
+            <div class="field">
+              <label>Симптомы и ощущения сегодня (влияют на подсказки по фазе):</label>
+              <div class="chipRow" id="cycleSymptomsChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Настроение -->
+        <div class="accCard" id="acc-mood">
+          <button type="button" class="accHead" data-acc="acc-mood">
+            <div class="accHeadLeft">
+              <span class="accTitle">😊 Настроение</span>
+              <span class="accSub" id="moodSummary">Не отмечено</span>
+            </div>
+            <span class="accArrow">▼</span>
+          </button>
+          <div class="accBody">
+            <div class="moodScale" id="moodScale"></div>
+            <div class="field">
+              <label>Короткая заметка о настроении</label>
+              <input type="text" id="moodNoteInput" placeholder="Что повлияло на состояние сегодня?">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Сон -->
+        <div class="accCard" id="acc-sleep">
+          <button type="button" class="accHead" data-acc="acc-sleep">
+            <div class="accHeadLeft">
+              <span class="accTitle">😴 Сон</span>
+              <span class="accSub" id="sleepSummary">0 ч · нажми для деталей</span>
+            </div>
+            <span class="accArrow">▼</span>
+          </button>
+          <div class="accBody">
+            <div class="stepper">
+              <button type="button" id="sleepMinus">−</button>
+              <div class="stepperVal">
+                <span id="sleepHoursVal">7.5 ч</span>
+                <small>длительность сна (шаг 0.5 ч)</small>
+              </div>
+              <button type="button" id="sleepPlus">+</button>
+            </div>
+            <div class="field">
+              <label>Как прошёл период сна:</label>
+              <div class="chipRow" id="sleepTagsChips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Активные калории (сводка) -->
+        <div class="accCard" id="acc-burn">
+          <button type="button" class="accHead" data-acc="acc-burn">
+            <div class="accHeadLeft">
+              <span class="accTitle">🔥 Сожжённые калории (активность)</span>
+              <span class="accSub" id="burnSummary">Сегодня: — · Среднее за неделю: —</span>
+            </div>
+            <span class="accArrow">▼</span>
+          </button>
+          <div class="accBody">
+            <div class="grid2">
+              <div class="field">
+                <label>Активные ккал за выбранный день</label>
+                <input type="number" step="10" inputmode="numeric" id="burnTodayInput" placeholder="Например, 320">
+              </div>
+              <div class="card-2" style="display:flex;flex-direction:column;justify-content:center;">
+                <span class="sub">Среднее за день (все дни): <b style="color:var(--fg)" id="burnAvgAll">—</b></span>
+                <span class="sub" style="margin-top:4px;">Среднее за неделю (7 дн.): <b style="color:var(--accent)" id="burnAvgWeek">—</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -658,6 +920,26 @@
     {name:'Коралл', accent:'#fb7185', soft:'rgba(251,113,133,0.16)', fg:'#24090e', bg:'#171012', card:'#26191d', card2:'#1c1215', border:'#422b32'}
   ];
 
+  var MOOD_LEVELS = [
+    {v:1, em:'😣', lbl:'Тяжело'},
+    {v:2, em:'😕', lbl:'Так себе'},
+    {v:3, em:'😐', lbl:'Ровно'},
+    {v:4, em:'🙂', lbl:'Хорошо'},
+    {v:5, em:'🥰', lbl:'Супер'}
+  ];
+
+  var SLEEP_TAGS = [
+    'спала хорошо', 'спала плохо', 'быстро уснула', 'долго засыпала',
+    'просыпалась ночью', 'было холодно', 'было жарко', 'снился сон',
+    'без снов', 'тяжело вставать', 'выспалась'
+  ];
+
+  var CYCLE_SYMPTOMS = [
+    'тянет низ живота', 'чувствительная грудь', 'отёки / задержка воды',
+    'перепады настроения', 'тяга к сладкому', 'усталость / сонливость',
+    'головная боль', 'чистая энергия', 'овуляторные выделения'
+  ];
+
   var DAYS = [];
   P.forEach(function(p, pi){ for (var k = 0; k < p.n; k++) DAYS.push({p:pi, n:k+1}); });
 
@@ -682,7 +964,15 @@
       customFoods: {},
       d: {},
       waterByDate: {},
-      tomorrowByDate: {} // ключ = дата создания заметки; на следующий день она появляется как задача на сегодня
+      tomorrowByDate: {},
+      cycleSettings: {
+        lastStart: '',
+        cycleLength: 28,
+        periodLength: 5,
+        regularity: 'regular',
+        startsHistory: []
+      },
+      healthByDate: {} // { 'YYYY-MM-DD': { mood: 4, moodNote: '', sleepHours: 7.5, sleepTags: [], burnKcal: '', symptoms: [] } }
     };
   }
 
@@ -706,8 +996,21 @@
   }
 
   var store = loadStore();
-  function prof(){ return store.profiles[store.activeId] || (store.profiles[store.activeId] = defaultProfile('')); }
+  function prof(){
+    var p = store.profiles[store.activeId] || (store.profiles[store.activeId] = defaultProfile(''));
+    if (!p.cycleSettings) p.cycleSettings = { lastStart:'', cycleLength:28, periodLength:5, regularity:'regular', startsHistory:[] };
+    if (!p.healthByDate) p.healthByDate = {};
+    return p;
+  }
   function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e){} }
+
+  function healthRec(dateStr){
+    var pr = prof(), k = dateStr || todayKey();
+    if (!pr.healthByDate[k]) {
+      pr.healthByDate[k] = { mood: 0, moodNote: '', sleepHours: 7.5, sleepTags: [], burnKcal: '', symptoms: [] };
+    }
+    return pr.healthByDate[k];
+  }
 
   function allFoods(){
     var out = {};
@@ -725,7 +1028,7 @@
     return idx;
   }
 
-  var sel = null, cat = 'Курица', mode = 'today', activeTab = 'home';
+  var sel = null, cat = 'Курица', mode = 'today';
 
   function rec(i){
     var pr = prof();
@@ -741,6 +1044,10 @@
   function fmtDate(i){
     var dt = new Date(START); dt.setDate(dt.getDate() + i);
     return String(dt.getDate()).padStart(2,'0') + '.' + String(dt.getMonth()+1).padStart(2,'0');
+  }
+  function isoDateForIdx(i){
+    var dt = new Date(START); dt.setDate(dt.getDate() + i);
+    return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
   }
   function calcMacros(it){
     var idx = foodIndex(), kcal = 0, pr = 0;
@@ -857,6 +1164,181 @@
     }
   }
 
+  /* ================== РАЗДЕЛ ЗДОРОВЬЕ (FLO + НАСТРОЕНИЕ + СОН + АКТИВНОСТЬ) ================== */
+  function computeFloStats(){
+    var pr = prof(), cs = pr.cycleSettings;
+    var hist = (cs.startsHistory || []).slice().sort();
+    var baseStartStr = cs.lastStart || (hist.length ? hist[hist.length - 1] : '');
+    var avgLen = Number(cs.cycleLength) || 28;
+
+    // Если в истории >= 2 дат начала цикла, уточняем среднюю длину по последним 3 циклам (алгоритм Flo)
+    if (hist.length >= 2) {
+      var diffs = [];
+      for (var i = 1; i < hist.length; i++) {
+        var d1 = new Date(hist[i-1] + 'T00:00:00'), d2 = new Date(hist[i] + 'T00:00:00');
+        var gap = Math.round((d2 - d1) / 86400000);
+        if (gap >= 18 && gap <= 50) diffs.push(gap);
+      }
+      if (diffs.length) {
+        var recent = diffs.slice(-3);
+        avgLen = Math.round(recent.reduce(function(a,b){return a+b;},0) / recent.length);
+      }
+    }
+
+    if (!baseStartStr) {
+      return { hasData: false, avgLen: avgLen };
+    }
+
+    var startDt = new Date(baseStartStr + 'T00:00:00');
+    var now = new Date();
+    var todayDt = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dayOfCycle = Math.floor((todayDt - startDt) / 86400000) + 1;
+    var periodLen = Number(cs.periodLength) || 5;
+
+    // Считаем дату следующих месячных
+    var nextStart = new Date(startDt);
+    while (nextStart <= todayDt) {
+      nextStart.setDate(nextStart.getDate() + avgLen);
+    }
+    var daysUntil = Math.round((nextStart - todayDt) / 86400000);
+    var ovDay = Math.max(10, avgLen - 14);
+    var cyclePos = ((dayOfCycle - 1) % avgLen + avgLen) % avgLen + 1;
+
+    var phase = 'Лютеиновая фаза';
+    var tip = 'Во второй половине цикла возможна задержка воды (+0.5–1.5 кг на весах) — это норма, не режь калории.';
+    if (cyclePos <= periodLen) {
+      phase = 'Менструация (день ' + cyclePos + ' из ' + periodLen + ')';
+      tip = 'Бережный режим: следи за водой, железом и сном.';
+    } else if (cyclePos < ovDay - 3) {
+      phase = 'Фолликулярная фаза';
+      tip = 'Обычно больше энергии и стабильнее аппетит.';
+    } else if (cyclePos <= ovDay + 1) {
+      phase = 'Окно овуляции';
+      tip = 'Пик энергии; возможна лёгкая задержка жидкости на 1–2 дня.';
+    } else if (daysUntil <= 4) {
+      phase = 'Предменструальная фаза (ПМС)';
+      tip = 'Высокий шанс отёков и тяги к сладкому — ориентируйся на 7-дневную среднюю веса.';
+    }
+
+    var nextFormatted = String(nextStart.getDate()).padStart(2,'0') + '.' + String(nextStart.getMonth()+1).padStart(2,'0');
+    var windowText = cs.regularity === 'irregular' ? ' (±3–4 дня, цикл плавающий)' : ' (±1–2 дня)';
+    return {
+      hasData: true,
+      dayOfCycle: dayOfCycle > 0 ? dayOfCycle : 1,
+      avgLen: avgLen,
+      daysUntil: daysUntil,
+      nextFormatted: nextFormatted,
+      windowText: windowText,
+      phase: phase,
+      tip: tip
+    };
+  }
+
+  function renderHealth(){
+    var activeDate = isoDateForIdx(sel != null ? sel : todayIdx());
+    document.getElementById('healthDateBadge').textContent = fmtDate(sel != null ? sel : todayIdx());
+    var hr = healthRec(activeDate);
+    var pr = prof(), cs = pr.cycleSettings;
+
+    // 1. Цикл
+    document.getElementById('cycLastStart').value = cs.lastStart || '';
+    document.getElementById('cycLength').value = cs.cycleLength || 28;
+    document.getElementById('cycPeriodLen').value = cs.periodLength || 5;
+    document.getElementById('cycRegular').value = cs.regularity || 'regular';
+    document.getElementById('cycHistoryCount').textContent = (cs.startsHistory && cs.startsHistory.length)
+      ? ('Отметок начала: ' + cs.startsHistory.length) : '';
+
+    var flo = computeFloStats();
+    var cycSum = document.getElementById('cycleSummary');
+    var floBox = document.getElementById('floPredictionBox');
+    if (!flo.hasData) {
+      cycSum.textContent = 'Нажми, чтобы указать дату последних месячных';
+      floBox.innerHTML = 'Укажи первый день последних месячных ниже — расчёт покажет день цикла, фазу и прогноз следующих.';
+    } else {
+      cycSum.textContent = 'День цикла: ' + flo.dayOfCycle + ' · До месячных ~' + flo.daysUntil + ' дн. (' + flo.nextFormatted + ')';
+      floBox.innerHTML =
+        '<b>День цикла: ' + flo.dayOfCycle + '</b> · ' + flo.phase + '<br>' +
+        'Предполагаемое начало следующих месячных: <b>' + flo.nextFormatted + '</b> (через ' + flo.daysUntil + ' дн.' + flo.windowText + ', расчётная длина ' + flo.avgLen + ' дн.)<br>' +
+        '<span class="sub" style="display:block;margin-top:4px;color:var(--fg);">' + flo.tip + '</span>';
+    }
+
+    var symBox = document.getElementById('cycleSymptomsChips');
+    symBox.innerHTML = '';
+    CYCLE_SYMPTOMS.forEach(function(sym){
+      var active = (hr.symptoms || []).indexOf(sym) !== -1;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (active ? ' on' : '');
+      b.textContent = sym;
+      b.onclick = function(){
+        hr.symptoms = hr.symptoms || [];
+        var idx = hr.symptoms.indexOf(sym);
+        if (idx === -1) hr.symptoms.push(sym); else hr.symptoms.splice(idx, 1);
+        save(); renderHealth();
+      };
+      symBox.appendChild(b);
+    });
+
+    // 2. Настроение
+    var moodScale = document.getElementById('moodScale');
+    moodScale.innerHTML = '';
+    MOOD_LEVELS.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'moodBtn' + (hr.mood === m.v ? ' on' : '');
+      b.innerHTML = '<span class="em">' + m.em + '</span><span>' + m.lbl + '</span>';
+      b.onclick = function(){
+        hr.mood = m.v; save(); renderHealth();
+      };
+      moodScale.appendChild(b);
+    });
+    document.getElementById('moodNoteInput').value = hr.moodNote || '';
+    var curMoodObj = MOOD_LEVELS.find(function(x){ return x.v === hr.mood; });
+    document.getElementById('moodSummary').textContent = curMoodObj
+      ? (curMoodObj.em + ' ' + curMoodObj.lbl + (hr.moodNote ? ' · ' + hr.moodNote : ''))
+      : 'Не отмечено';
+
+    // 3. Сон
+    var sh = typeof hr.sleepHours === 'number' ? hr.sleepHours : 7.5;
+    document.getElementById('sleepHoursVal').textContent = sh + ' ч';
+    var sleepChips = document.getElementById('sleepTagsChips');
+    sleepChips.innerHTML = '';
+    SLEEP_TAGS.forEach(function(tag){
+      var active = (hr.sleepTags || []).indexOf(tag) !== -1;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (active ? ' on' : '');
+      b.textContent = tag;
+      b.onclick = function(){
+        hr.sleepTags = hr.sleepTags || [];
+        var idx = hr.sleepTags.indexOf(tag);
+        if (idx === -1) hr.sleepTags.push(tag); else hr.sleepTags.splice(idx, 1);
+        save(); renderHealth();
+      };
+      sleepChips.appendChild(b);
+    });
+    document.getElementById('sleepSummary').textContent = sh + ' ч' + ((hr.sleepTags && hr.sleepTags.length) ? (' · ' + hr.sleepTags.slice(0,2).join(', ')) : ' · нажми для деталей');
+
+    // 4. Активные калории и средние
+    document.getElementById('burnTodayInput').value = hr.burnKcal !== '' && hr.burnKcal != null ? hr.burnKcal : '';
+    var allEntries = Object.keys(pr.healthByDate).sort().map(function(k){
+      return { date: k, val: parseFloat(pr.healthByDate[k].burnKcal) };
+    }).filter(function(x){ return !isNaN(x.val) && x.val > 0; });
+
+    var avgAllTxt = '—', avgWeekTxt = '—';
+    if (allEntries.length) {
+      var sumAll = allEntries.reduce(function(a,b){ return a + b.val; }, 0);
+      avgAllTxt = Math.round(sumAll / allEntries.length) + ' ккал';
+      var last7 = allEntries.slice(-7);
+      var sum7 = last7.reduce(function(a,b){ return a + b.val; }, 0);
+      avgWeekTxt = Math.round(sum7 / last7.length) + ' ккал';
+    }
+    document.getElementById('burnAvgAll').textContent = avgAllTxt;
+    document.getElementById('burnAvgWeek').textContent = avgWeekTxt;
+    var todayValTxt = (hr.burnKcal && !isNaN(parseFloat(hr.burnKcal))) ? (hr.burnKcal + ' ккал') : '—';
+    document.getElementById('burnSummary').textContent = 'День: ' + todayValTxt + ' · Ср. за неделю: ' + avgWeekTxt;
+  }
+
   function renderHome(){
     if (sel == null) sel = todayIdx();
     var nav = document.getElementById('nav');
@@ -939,6 +1421,7 @@
     };
 
     drawPanel();
+    renderHealth();
     stats();
   }
 
@@ -948,6 +1431,7 @@
     var ac = document.getElementById('card-' + i);
     if (ac) ac.classList.add('activeCard');
     drawPanel();
+    renderHealth();
     document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'nearest'});
   }
 
@@ -1077,7 +1561,6 @@
       if (inp) inp.value = (c.m && c.m[k] != null) ? c.m[k] : '';
     });
 
-    // Находим предыдущий непустой замер
     var prev = null;
     for (var j = idx - 1; j >= 0; j--) {
       var dm = (prof().d[j] && prof().d[j].m) || {};
@@ -1184,7 +1667,6 @@
   }
 
   function switchTab(tab){
-    activeTab = tab;
     document.querySelectorAll('.tabView').forEach(function(el){ el.classList.add('hide'); });
     document.getElementById('tab-' + tab).classList.remove('hide');
     document.querySelectorAll('.bnavBtn').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
@@ -1195,7 +1677,71 @@
     if (tab === 'settings') renderSettings();
   }
 
-  // События кнопок
+  // Аккордеоны в разделе Здоровье
+  document.getElementById('healthSection').onclick = function(e){
+    var hd = e.target.closest('[data-acc]');
+    if (!hd) return;
+    var card = document.getElementById(hd.dataset.acc);
+    if (card) card.classList.toggle('open');
+  };
+
+  // События полей Здоровья
+  document.getElementById('cycLastStart').onchange = function(e){
+    var cs = prof().cycleSettings;
+    cs.lastStart = e.target.value;
+    if (cs.lastStart && (cs.startsHistory || []).indexOf(cs.lastStart) === -1) {
+      cs.startsHistory = (cs.startsHistory || []).concat([cs.lastStart]).sort();
+    }
+    save(); renderHealth();
+  };
+  document.getElementById('cycLength').onchange = function(e){
+    prof().cycleSettings.cycleLength = parseInt(e.target.value, 10) || 28; save(); renderHealth();
+  };
+  document.getElementById('cycPeriodLen').onchange = function(e){
+    prof().cycleSettings.periodLength = parseInt(e.target.value, 10) || 5; save(); renderHealth();
+  };
+  document.getElementById('cycRegular').onchange = function(e){
+    prof().cycleSettings.regularity = e.target.value; save(); renderHealth();
+  };
+  document.getElementById('markPeriodTodayBtn').onclick = function(){
+    var tk = todayKey(), cs = prof().cycleSettings;
+    cs.lastStart = tk;
+    cs.startsHistory = cs.startsHistory || [];
+    if (cs.startsHistory.indexOf(tk) === -1) cs.startsHistory.push(tk);
+    cs.startsHistory.sort();
+    save(); renderHealth();
+  };
+
+  document.getElementById('moodNoteInput').oninput = function(e){
+    var activeDate = isoDateForIdx(sel != null ? sel : todayIdx());
+    healthRec(activeDate).moodNote = e.target.value;
+    save();
+    var curMoodObj = MOOD_LEVELS.find(function(x){ return x.v === healthRec(activeDate).mood; });
+    document.getElementById('moodSummary').textContent = curMoodObj
+      ? (curMoodObj.em + ' ' + curMoodObj.lbl + (e.target.value ? ' · ' + e.target.value : ''))
+      : (e.target.value || 'Не отмечено');
+  };
+
+  document.getElementById('sleepMinus').onclick = function(){
+    var activeDate = isoDateForIdx(sel != null ? sel : todayIdx());
+    var hr = healthRec(activeDate);
+    hr.sleepHours = Math.max(0, (typeof hr.sleepHours === 'number' ? hr.sleepHours : 7.5) - 0.5);
+    save(); renderHealth();
+  };
+  document.getElementById('sleepPlus').onclick = function(){
+    var activeDate = isoDateForIdx(sel != null ? sel : todayIdx());
+    var hr = healthRec(activeDate);
+    hr.sleepHours = Math.min(24, (typeof hr.sleepHours === 'number' ? hr.sleepHours : 7.5) + 0.5);
+    save(); renderHealth();
+  };
+
+  document.getElementById('burnTodayInput').oninput = function(e){
+    var activeDate = isoDateForIdx(sel != null ? sel : todayIdx());
+    healthRec(activeDate).burnKcal = e.target.value;
+    save(); renderHealth();
+  };
+
+  // События навигации и основных кнопок
   document.getElementById('bottomNav').onclick = function(e){
     var b = e.target.closest('[data-tab]'); if (b) switchTab(b.dataset.tab);
   };
@@ -1308,11 +1854,11 @@
   document.getElementById('bDl').onclick = function(){ dl(document.getElementById('srcTa').value, 'index.html', 'text/html;charset=utf-8'); };
   document.getElementById('bPrint').onclick = function(){ window.print(); };
   document.getElementById('bCsv').onclick = function(){
-    var pr = prof(), r = [['день','дата','вес','шаги','вода_мл','заметка']];
+    var pr = prof(), r = [['день','дата','вес','шаги','заметка']];
     DAYS.forEach(function(_, i){
       var c = pr.d[i]; if (!c) return;
       var dt = new Date(START); dt.setDate(dt.getDate()+i);
-      r.push([i+1, dt.toISOString().slice(0,10), c.w||'', c.st||'', '', (c.nt||'').replace(/[;\n]/g,',')]);
+      r.push([i+1, dt.toISOString().slice(0,10), c.w||'', c.st||'', (c.nt||'').replace(/[;\n]/g,',')]);
     });
     dl(r.map(function(x){return x.join(';');}).join('\n'), 'plan.csv', 'text/csv');
   };
